@@ -1,0 +1,31 @@
+#Fuzzy Operations in Python
+import numpy as np 
+import matplotlib.pyplot as plt 
+# Given Universal Set U and Fuzzy Sets A, B 
+U = np.array([1, 2, 3, 4, 5]) 
+A = np.array([0.2, 0.5, 0.8, 1.0, 0.4]) 
+B = np.array([0.6, 0.3, 0.7, 0.4, 0.9]) 
+# 1. Union (A U B) 
+union = np.maximum(A, B) 
+# 2. Intersection (A n B) 
+intersection = np.minimum(A, B) 
+# 3. Complement of A (~A) 
+comp_A = np.round(1 - A, 4) 
+# 4. Complement of B (~B) 
+comp_B = np.round(1 - B, 4) 
+# 5. Algebraic Sum: A + B - (A * B) 
+alg_sum = np.round(A + B - (A * B), 4) 
+# 6. Algebraic Product: A * B 
+alg_prod = np.round(A * B, 4) 
+# 7. Bounded Sum: min(1, A + B) 
+bounded_sum = np.round(np.minimum(1, A + B), 4) 
+# 8. Bounded Difference: max(0, A + B - 1) 
+bounded_diff = np.round(np.maximum(0, A + B - 1), 4) 
+print("Universal Set U :", U) 
+print("Fuzzy Set A :", A) 
+print("Fuzzy Set B     :", B) 
+print("-" * 50) 
+print("1. Union (A U B)      :", union) 
+print("2. Intersection (A n B)     :", intersection) 
+print("3. Complement of A (~A)     :", comp_A) 
+print("4. Complement of B (~B)     :", comp_B) 
